@@ -1,0 +1,5 @@
+- Start stack: docker compose up -d
+- Stop stack: docker compose down
+- Stop and remove volumes: docker compose down -v
+- Check logs: docker compose logs -f --tail=200
+- Check service status: docker compose ps

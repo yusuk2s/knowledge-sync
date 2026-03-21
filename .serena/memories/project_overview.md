@@ -1,0 +1,3 @@
+- Purpose: Build a flexible project search system combining OpenProject (OSS Community) and OpenSearch.
+- Current state: repository initialized but effectively empty.
+- Primary immediate deliverable: Docker Compose to boot OpenProject and OpenSearch locally on Windows.

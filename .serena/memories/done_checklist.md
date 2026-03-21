@@ -1,0 +1,3 @@
+- After infra edits: validate compose syntax (docker compose config).
+- Confirm services become healthy/running (docker compose ps).
+- Document startup URLs and required env vars in README.

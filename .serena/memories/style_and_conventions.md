@@ -1,0 +1,3 @@
+- No established code style yet (empty repo).
+- Prefer minimal, explicit infrastructure configs.
+- Keep ASCII and concise comments/documentation.

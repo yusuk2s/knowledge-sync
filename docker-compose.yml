@@ -1,0 +1,45 @@
+name: openproject-opensearch-ai-system
+
+services:
+  openproject:
+    image: openproject/openproject:${OPENPROJECT_TAG}
+    container_name: openproject
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      OPENPROJECT_HOST__NAME: ${OPENPROJECT_HOST}
+      OPENPROJECT_HTTPS: "false"
+      SECRET_KEY_BASE: ${OPENPROJECT_SECRET_KEY_BASE}
+      OPENPROJECT_DEFAULT__LANGUAGE: ${OPENPROJECT_DEFAULT_LANGUAGE}
+    volumes:
+      - openproject_pgdata:/var/openproject/pgdata
+      - openproject_assets:/var/openproject/assets
+    restart: unless-stopped
+
+  opensearch:
+    image: opensearchproject/opensearch:${OPENSEARCH_TAG}
+    container_name: opensearch
+    environment:
+      discovery.type: single-node
+      bootstrap.memory_lock: "true"
+      plugins.security.disabled: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "127.0.0.1:9200:9200"
+      - "127.0.0.1:9600:9600"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    restart: unless-stopped
+
+volumes:
+  openproject_pgdata:
+  openproject_assets:
+  opensearch_data:
