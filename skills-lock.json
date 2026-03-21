@@ -1,6 +1,11 @@
 {
   "version": 1,
   "skills": {
+    "opensearch-best-practices": {
+      "source": "bigdataboutique/skills",
+      "sourceType": "github",
+      "computedHash": "4d73acbebf52c25ea173b2e0c68f14b5a6bcd04b2743dc0773bb0f10c494f987"
+    },
     "skill-creator": {
       "source": "anthropics/skills",
       "sourceType": "github",
