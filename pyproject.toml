@@ -5,9 +5,11 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "markitdown[html]>=0.1.5",
+    "markitdown>=0.1.5",
     "opensearch-py>=2.8.0",
+    "psycopg[binary]>=3.2.9",
     "python-dotenv>=1.1.0",
     "rich>=13.9.4",
     "requests>=2.32.5",
+    "sentence-transformers>=3.4.1",
 ]
